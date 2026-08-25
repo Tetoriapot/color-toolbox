@@ -1,0 +1,43 @@
+{
+  "name": "color-toolbox",
+  "version": "0.3.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "build:public": "node --experimental-strip-types scripts/verify-public-config.mjs && vinext build",
+    "start": "vinext start",
+    "local:start": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/local-server.ps1 start",
+    "local:stop": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/local-server.ps1 stop",
+    "local:status": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/local-server.ps1 status",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/color-utils.test.mjs tests/image-utils.test.mjs tests/palette-interop.test.mjs tests/project-data.test.mjs tests/public-release.test.mjs",
+    "release:check": "node --experimental-strip-types scripts/verify-public-config.mjs"
+  },
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@openai/sites-vite-plugin": "^0.1.0 || ^0.2.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.10",
+    "react-server-dom-webpack": "19.2.8",
+    "typescript": "5.9.3",
+    "vinext": "1.0.0-beta.3",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module"
+}
