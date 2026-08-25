@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
@@ -17,7 +18,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <span>作業データはブラウザに残っています。まず再試行し、解決しない場合はページを再読み込みしてください。</span>
         <div className="status-actions">
           <button type="button" className="primary-button" onClick={reset}>もう一度試す</button>
-          <a className="secondary-button" href="/contact">問題を報告する</a>
+          <Link className="secondary-button" href="/contact">問題を報告する</Link>
         </div>
       </div>
     </main>

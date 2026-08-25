@@ -1,6 +1,7 @@
 'use client';
 
 import { type KeyboardEvent } from 'react';
+import Link from 'next/link';
 
 export type StorageCategory = { label: string; detail: string; count: string };
 
@@ -37,7 +38,7 @@ export default function PrivacyDataDrawer({ version, storageBytes, categories, o
           <div className="data-section-heading"><div><p>BACKUP</p><h3>プロジェクトのバックアップと復元</h3></div></div>
           <p className="data-section-copy">マイパレット、履歴、お気に入り、名前付きパレット、グラデーション、各ツール設定をバージョン付きJSONにまとめます。JSONは暗号化されず、名前やメモも含むため共有先に注意してください。</p>
           <div className="data-action-grid"><button type="button" className="primary-button" onClick={onBackup}>バックアップJSONを保存</button><button type="button" className="secondary-button" onClick={onRestore}>JSONから復元</button></div>
-          <p className="data-footnote">ローカル版とWeb版では保存領域が異なり、自動移行されません。<a href="/migration">公開版への移行手順</a>を確認してください。</p>
+          <p className="data-footnote">ローカル版とWeb版では保存領域が異なり、自動移行されません。<Link href="/migration">公開版への移行手順</Link>を確認してください。</p>
         </section>
 
         <section className="data-section">
@@ -50,10 +51,10 @@ export default function PrivacyDataDrawer({ version, storageBytes, categories, o
           <div className="data-section-heading"><div><p>ABOUT</p><h3>バージョンとライセンス</h3></div><strong>v{version}</strong></div>
           <p className="data-section-copy">Color Toolbox WEB EDITION。ブラウザへ配信する第三者ソフトウェアの著作権表示とライセンス条件は、公開中の版に合わせて管理します。</p>
           <nav className="data-policy-links" aria-label="公開サイトの方針">
-            <a href="/privacy">プライバシー</a>
-            <a href="/terms">利用条件</a>
-            <a href="/licenses">ライセンス</a>
-            <a href="/contact">お問い合わせ</a>
+            <Link href="/privacy">プライバシー</Link>
+            <Link href="/terms">利用条件</Link>
+            <Link href="/licenses">ライセンス</Link>
+            <Link href="/contact">お問い合わせ</Link>
           </nav>
         </section>
       </div>

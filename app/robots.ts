@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { SITE_CONFIG } from './site-config';
+import { absoluteSiteUrl, SITE_CONFIG } from './site-config';
+
+export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
   if (!SITE_CONFIG.isPublicRelease) {
@@ -8,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: new URL('/sitemap.xml', SITE_CONFIG.url).toString(),
+    sitemap: absoluteSiteUrl('/sitemap.xml'),
   };
 }

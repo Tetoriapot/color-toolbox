@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import PublicInfoLayout from '../public-info-layout';
-import { SITE_CONFIG } from '../site-config';
+import { absoluteSiteUrl, SITE_CONFIG } from '../site-config';
 
 export const metadata: Metadata = {
   title: 'お問い合わせ',
   description: 'Color Toolboxへの不具合、アクセシビリティ、セキュリティに関する連絡先です。',
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: absoluteSiteUrl('/contact') },
 };
 
 export default function ContactPage() {

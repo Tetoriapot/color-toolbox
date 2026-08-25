@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import PublicInfoLayout from '../public-info-layout';
-import { POLICY_UPDATED_AT, SITE_CONFIG } from '../site-config';
+import { absoluteSiteUrl, POLICY_UPDATED_AT, SITE_CONFIG } from '../site-config';
 
 export const metadata: Metadata = {
   title: 'プライバシーポリシー',
   description: 'Color Toolboxで扱う画像、ブラウザ保存データ、公開サイトの通信について説明します。',
-  alternates: { canonical: '/privacy' },
+  alternates: { canonical: absoluteSiteUrl('/privacy') },
 };
 
 export default function PrivacyPage() {
@@ -41,12 +41,15 @@ export default function PrivacyPage() {
 
       <section>
         <h2>5. 第三者提供・委託・国外処理</h2>
-        <p>本サービスのアプリ機能から画像やパレットを第三者へ販売・提供することはありません。サイト配信に必要な範囲で、OpenAI Sitesおよびその配信基盤が技術情報を処理する場合があります。基盤側の取扱いは<a href="https://openai.com/policies/privacy-policy/" rel="noreferrer">OpenAIのプライバシーポリシー</a>も確認してください。提供者や処理地域が変わる場合は、このページを更新します。</p>
+        <p>本サービスのアプリ機能から画像やパレットを第三者へ販売・提供することはありません。サイト配信に必要な範囲で、{SITE_CONFIG.hostingProviderName}およびその配信基盤が技術情報を処理する場合があります。基盤側の取扱いは<a href={SITE_CONFIG.hostingPrivacyUrl} rel="noreferrer">{SITE_CONFIG.hostingProviderName}のプライバシーポリシー</a>も確認してください。提供者や処理地域が変わる場合は、このページを更新します。</p>
+        {SITE_CONFIG.hostingProviderName === 'GitHub Pages' && SITE_CONFIG.basePath ? (
+          <p>GitHub Pagesのプロジェクトサイトは、同じアカウントの他のPagesサイトと <code>github.io</code> オリジンを共有します。この構成では、同一オリジン上の別サイトからブラウザ保存データへアクセスできる可能性があるため、機密性が必要な利用では専用カスタムドメインを使用してください。</p>
+        ) : null}
       </section>
 
       <section>
         <h2>6. 確認・削除・お問い合わせ</h2>
-        <p>ブラウザ保存データはデータ管理画面で確認・削除できます。サーバー側の利用者アカウントやクラウド保存領域はありません。ポリシーに関するお問い合わせは、<a href={SITE_CONFIG.contactUrl || '/contact'}>{SITE_CONFIG.contactLabel}</a>へお願いします。</p>
+        <p>ブラウザ保存データはデータ管理画面で確認・削除できます。サーバー側の利用者アカウントやクラウド保存領域はありません。ポリシーに関するお問い合わせは、<a href={SITE_CONFIG.contactUrl || absoluteSiteUrl('/contact')}>{SITE_CONFIG.contactLabel}</a>へお願いします。</p>
       </section>
 
       <section>

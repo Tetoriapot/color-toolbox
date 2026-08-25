@@ -11,17 +11,27 @@ test('public release requires a non-local HTTPS origin and public contact detail
     contactLabel: 'support@example.com',
     contactUrl: 'mailto:support@example.com',
     publicRelease: '1',
+    hostingProviderName: 'Example Host',
+    hostingPrivacyUrl: 'https://host.example/privacy',
   });
   assert.equal(ready.isPublicRelease, true);
   assert.equal(ready.url.toString(), 'https://colors.example/');
 
-  for (const siteUrl of ['http://colors.example', 'https://localhost', 'https://127.0.0.1', 'https://colors.example/path']) {
+  for (const siteUrl of [
+    'http://colors.example',
+    'https://localhost',
+    'https://127.0.0.1',
+    'https://colors.example/path/nested',
+    'https://colors.example/path?query=1',
+  ]) {
     assert.throws(() => resolveSiteConfig({
       siteUrl,
       operator: 'Example Studio',
       contactLabel: 'Contact',
       contactUrl: 'https://support.example/contact',
       publicRelease: '1',
+      hostingProviderName: 'Example Host',
+      hostingPrivacyUrl: 'https://host.example/privacy',
     }), /PUBLIC_RELEASE=1/);
   }
 });

@@ -6,6 +6,8 @@ export type SiteConfigInput = {
   contactLabel?: string;
   contactUrl?: string;
   publicRelease?: string;
+  hostingProviderName?: string;
+  hostingPrivacyUrl?: string;
 };
 
 export type SiteConfig = {
@@ -15,6 +17,9 @@ export type SiteConfig = {
   contactUrl: string;
   isPublicRelease: boolean;
   isPublicReady: boolean;
+  basePath: string;
+  hostingProviderName: string;
+  hostingPrivacyUrl: string;
 };
 
 const clean = (value: string | undefined) => value?.trim() ?? '';
@@ -36,8 +41,10 @@ function isLocalHostname(hostname: string) {
 function safePublicSiteUrl(value: string) {
   const url = safeUrl(value, ['https:']);
   if (!url || url.username || url.password || url.search || url.hash || isLocalHostname(url.hostname)) return null;
-  if (url.pathname !== '/' && url.pathname !== '') return null;
-  return new URL('/', url.origin);
+  const trimmedPath = url.pathname.replace(/\/+$/, '');
+  if (trimmedPath && !/^\/[A-Za-z0-9._~-]+$/.test(trimmedPath)) return null;
+  url.pathname = trimmedPath ? `${trimmedPath}/` : '/';
+  return url;
 }
 
 function safeContactUrl(value: string) {
@@ -53,25 +60,42 @@ export function resolveSiteConfig(input: SiteConfigInput): SiteConfig {
   const operator = clean(input.operator);
   const contactLabel = clean(input.contactLabel);
   const contact = safeContactUrl(clean(input.contactUrl));
-  const isPublicReady = Boolean(configuredUrl && operator && contactLabel && contact);
+  const hostingProviderName = clean(input.hostingProviderName);
+  const hostingPrivacy = safeUrl(clean(input.hostingPrivacyUrl), ['https:']);
+  const safeHostingPrivacy = hostingPrivacy && !isLocalHostname(hostingPrivacy.hostname)
+    ? hostingPrivacy
+    : null;
+  const isPublicReady = Boolean(
+    configuredUrl && operator && contactLabel && contact && hostingProviderName && safeHostingPrivacy,
+  );
   const publicReleaseRequested = clean(input.publicRelease) === '1';
 
   if (publicReleaseRequested && !isPublicReady) {
     throw new Error(
       'PUBLIC_RELEASE=1 requires NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SITE_OPERATOR, ' +
-      'NEXT_PUBLIC_SITE_CONTACT_LABEL, and NEXT_PUBLIC_SITE_CONTACT_URL.',
+      'NEXT_PUBLIC_SITE_CONTACT_LABEL, NEXT_PUBLIC_SITE_CONTACT_URL, and hosting provider details.',
     );
   }
 
+  const url = configuredUrl ?? new URL(LOCAL_SITE_URL);
   return {
-    url: configuredUrl ?? new URL(LOCAL_SITE_URL),
+    url,
     operator: operator || 'Color Toolbox 運営',
     contactLabel: contactLabel || '公開元へお問い合わせください',
     contactUrl: contact?.toString() ?? '',
     isPublicRelease: publicReleaseRequested && isPublicReady,
     isPublicReady,
+    basePath: url.pathname === '/' ? '' : url.pathname.replace(/\/$/, ''),
+    hostingProviderName: hostingProviderName || 'ローカル環境',
+    hostingPrivacyUrl: safeHostingPrivacy?.toString() ?? '',
   };
 }
+
+export function absoluteSiteUrl(path: string, base = SITE_CONFIG.url) {
+  return new URL(path.replace(/^\/+/, ''), base).toString();
+}
+
+const isGitHubPages = process.env.GITHUB_PAGES === '1';
 
 export const SITE_CONFIG = resolveSiteConfig({
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
@@ -79,6 +103,12 @@ export const SITE_CONFIG = resolveSiteConfig({
   contactLabel: process.env.NEXT_PUBLIC_SITE_CONTACT_LABEL,
   contactUrl: process.env.NEXT_PUBLIC_SITE_CONTACT_URL,
   publicRelease: process.env.PUBLIC_RELEASE,
+  hostingProviderName: process.env.NEXT_PUBLIC_HOSTING_PROVIDER_NAME?.trim()
+    || (isGitHubPages ? 'GitHub Pages' : 'OpenAI Sites'),
+  hostingPrivacyUrl: process.env.NEXT_PUBLIC_HOSTING_PRIVACY_URL?.trim()
+    || (isGitHubPages
+      ? 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
+      : 'https://openai.com/policies/privacy-policy/'),
 });
 
 export const SITE_TITLE = 'Color Toolbox — 色の作業台';

@@ -2,6 +2,7 @@
   "name": "color-toolbox",
   "version": "0.3.0",
   "private": true,
+  "packageManager": "pnpm@11.19.0",
   "engines": {
     "node": ">=22.13.0"
   },
@@ -9,13 +10,16 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "build:public": "node --experimental-strip-types scripts/verify-public-config.mjs && vinext build",
+    "build:github-pages": "node --experimental-strip-types scripts/build-github-pages.mjs",
     "start": "vinext start",
     "local:start": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/local-server.ps1 start",
     "local:stop": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/local-server.ps1 stop",
     "local:status": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/local-server.ps1 status",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "test": "node --experimental-strip-types --test --test-isolation=none tests/color-utils.test.mjs tests/image-utils.test.mjs tests/palette-interop.test.mjs tests/project-data.test.mjs tests/public-release.test.mjs",
-    "release:check": "node --experimental-strip-types scripts/verify-public-config.mjs"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern out",
+    "typecheck": "tsc --noEmit --project tsconfig.typecheck.json",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/color-utils.test.mjs tests/image-utils.test.mjs tests/palette-interop.test.mjs tests/project-data.test.mjs tests/public-release.test.mjs tests/github-pages.test.mjs",
+    "release:check": "node --experimental-strip-types scripts/verify-public-config.mjs",
+    "verify:github-pages": "node scripts/verify-github-pages-output.mjs"
   },
   "dependencies": {
     "next": "16.2.12",

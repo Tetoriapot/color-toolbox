@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import PublicInfoLayout from '../public-info-layout';
-import { POLICY_UPDATED_AT, SITE_CONFIG } from '../site-config';
+import { absoluteSiteUrl, POLICY_UPDATED_AT, SITE_CONFIG } from '../site-config';
 
 export const metadata: Metadata = {
   title: '利用条件',
   description: 'Color Toolboxの利用条件と、色・画像・保存データに関する注意事項です。',
-  alternates: { canonical: '/terms' },
+  alternates: { canonical: absoluteSiteUrl('/terms') },
 };
 
 export default function TermsPage() {
@@ -60,7 +60,7 @@ export default function TermsPage() {
 
       <section>
         <h2>9. お問い合わせ</h2>
-        <p><a href={SITE_CONFIG.contactUrl || '/contact'}>{SITE_CONFIG.contactLabel}</a>へご連絡ください。脆弱性の報告では、実在する画像・パレット・バックアップ内容などの秘密情報を添付しないでください。</p>
+        <p><a href={SITE_CONFIG.contactUrl || absoluteSiteUrl('/contact')}>{SITE_CONFIG.contactLabel}</a>へご連絡ください。脆弱性の報告では、実在する画像・パレット・バックアップ内容などの秘密情報を添付しないでください。</p>
       </section>
     </PublicInfoLayout>
   );

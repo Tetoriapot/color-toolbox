@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PublicInfoLayout from '../public-info-layout';
+import { absoluteSiteUrl } from '../site-config';
 
 export const metadata: Metadata = {
   title: 'ライセンス',
   description: 'Color Toolboxで利用している主要な第三者ソフトウェアとライセンス通知です。',
-  alternates: { canonical: '/licenses' },
+  alternates: { canonical: absoluteSiteUrl('/licenses') },
 };
 
 const runtimePackages = [
@@ -32,7 +34,7 @@ export default function LicensesPage() {
             </div>
           ))}
         </div>
-        <p><a href="/third-party-notices.txt" download>著作権表示とライセンス全文をダウンロード</a></p>
+        <p><Link href="/third-party-notices.txt" download>著作権表示とライセンス全文をダウンロード</Link></p>
       </section>
 
       <section>

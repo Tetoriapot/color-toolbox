@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PublicInfoLayout from '../public-info-layout';
+import { absoluteSiteUrl } from '../site-config';
 
 export const metadata: Metadata = {
   title: '公開版へのデータ移行',
   description: 'localhostのColor Toolboxから公開版へ、JSONバックアップを使ってデータを移す手順です。',
-  alternates: { canonical: '/migration' },
+  alternates: { canonical: absoluteSiteUrl('/migration') },
 };
 
 export default function MigrationPage() {
