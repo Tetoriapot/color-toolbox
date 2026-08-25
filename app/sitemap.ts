@@ -3,7 +3,7 @@ import { absoluteSiteUrl, POLICY_UPDATED_AT, SITE_CONFIG } from './site-config';
 
 export const dynamic = 'force-static';
 
-const ROUTES = ['/', '/privacy/', '/terms/', '/licenses/', '/migration/', '/contact/'];
+const ROUTES = ['/', '/privacy/', '/terms/', '/licenses/', '/contact/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!SITE_CONFIG.isPublicRelease) return [];

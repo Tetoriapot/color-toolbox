@@ -5,7 +5,7 @@ import { absoluteSiteUrl } from '../site-config';
 
 export const metadata: Metadata = {
   title: 'ライセンス',
-  description: 'Color Toolboxで利用している主要な第三者ソフトウェアとライセンス通知です。',
+  description: 'Color Toolboxのブラウザ利用、独自ソースコードの扱い、第三者ソフトウェアのライセンス通知です。',
   alternates: { canonical: absoluteSiteUrl('/licenses') },
 };
 
@@ -17,10 +17,16 @@ const runtimePackages = [
 
 export default function LicensesPage() {
   return (
-    <PublicInfoLayout eyebrow="OPEN SOURCE NOTICES" title="ライセンス" description="ブラウザへ配信される主要な第三者ソフトウェアの通知です。">
+    <PublicInfoLayout eyebrow="USE & LICENSE" title="ライセンス" description="公開ツールの利用範囲と、ソースコード・第三者ソフトウェアの扱いをご案内します。">
       <section>
-        <h2>本サービスについて</h2>
-        <p>Webサイトとして公開されていることは、Color Toolboxの独自ソースコードがオープンソースとして提供されていることを意味しません。第三者ソフトウェアには、それぞれのライセンス条件が適用されます。</p>
+        <h2>ブラウザツールとしての利用</h2>
+        <p>公開中のColor Toolboxは、インストールせずブラウザ上で個人利用・業務利用できます。カラーコード変換、抽出した色、作成したパレットやグラデーションなどの出力は、利用者自身の責任で制作物に利用できます。</p>
+        <p>ブラウザツールを利用できることと、Color Toolboxの独自ソースコードを再利用できることは別です。詳しい利用条件は<Link href="/terms">利用条件</Link>をご確認ください。</p>
+      </section>
+
+      <section>
+        <h2>独自ソースコード</h2>
+        <p>このリポジトリの独自ソースコードには、オープンソースライセンスを付与していません。法令、GitHub利用規約、または権利者の明示的な許可で認められる場合を除き、独自ソースコードの再利用・改変・再配布を許諾するものではありません。</p>
       </section>
 
       <section>

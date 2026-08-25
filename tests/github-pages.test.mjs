@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { resolveGitHubPagesConfig } from '../github-pages-config.ts';
 import { absoluteSiteUrl, resolveSiteConfig } from '../app/site-config.ts';
@@ -67,6 +67,8 @@ test('GitHub Pages workflow publishes only the verified static out directory', a
   assert.match(workflow, /actions\/configure-pages@v6/);
   assert.match(workflow, /actions\/upload-pages-artifact@v5[\s\S]*path: out/);
   assert.match(workflow, /actions\/deploy-pages@v5/);
+  assert.match(workflow, /NEXT_PUBLIC_SITE_CONTACT_URL: 'https:\/\/tetoriapot\.sakura\.ne\.jp\/index\.html'/);
+  assert.doesNotMatch(workflow, /vars\.SITE_CONTACT_(?:LABEL|URL)/);
   assert.doesNotMatch(workflow, /path:\s*(?:\.|dist)\s*$/m);
 });
 
@@ -79,5 +81,29 @@ test('base-path-sensitive internal links use Next Link instead of raw root ancho
   for (const path of paths) {
     const source = await readFile(new URL(path, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /<a\b[^>]*href=["']\//);
+  }
+});
+
+test('the removed migration route has no source or navigation references', async () => {
+  await assert.rejects(access(new URL('../app/migration/page.tsx', import.meta.url)));
+  const paths = [
+    '../app/page.tsx',
+    '../app/privacy-data-drawer.tsx',
+    '../app/public-site-footer.tsx',
+    '../app/sitemap.ts',
+  ];
+  for (const path of paths) {
+    const source = await readFile(new URL(path, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /(?:href=["']\/migration|['"]\/migration\/['"])/);
+  }
+});
+
+test('public copy distinguishes browser use from source-code licensing', async () => {
+  const licenses = await readFile(new URL('../app/licenses/page.tsx', import.meta.url), 'utf8');
+  const terms = await readFile(new URL('../app/terms/page.tsx', import.meta.url), 'utf8');
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  for (const source of [licenses, terms, readme]) {
+    assert.match(source, /ブラウザツール/);
+    assert.match(source, /オープンソースライセンス/);
   }
 });

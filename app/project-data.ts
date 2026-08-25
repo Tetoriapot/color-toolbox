@@ -2,7 +2,7 @@ import type { Color } from './color-utils';
 
 export const PROJECT_FILE_KIND = 'color-toolbox-project';
 export const PROJECT_SCHEMA_VERSION = 1;
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.3.1';
 
 export const PROJECT_EXPORT_FORMATS = ['hex', 'css', 'semantic', 'json', 'rgb'] as const;
 export const PROJECT_RANDOM_MODES = [

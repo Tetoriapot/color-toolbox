@@ -88,7 +88,7 @@ function clone(value) {
 }
 
 test('application version and a complete project backup round-trip exactly', () => {
-  assert.equal(APP_VERSION, '0.3.0');
+  assert.equal(APP_VERSION, '0.3.1');
   const source = projectData();
   const backup = createProjectBackup(source);
   source.myColors[0].name = 'mutated after export';

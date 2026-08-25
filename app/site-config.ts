@@ -1,4 +1,6 @@
 const LOCAL_SITE_URL = 'http://localhost:3210';
+export const DEFAULT_SITE_CONTACT_LABEL = 'Tetoriapot 公式サイト';
+export const DEFAULT_SITE_CONTACT_URL = 'https://tetoriapot.sakura.ne.jp/index.html';
 
 export type SiteConfigInput = {
   siteUrl?: string;
@@ -100,8 +102,8 @@ const isGitHubPages = process.env.GITHUB_PAGES === '1';
 export const SITE_CONFIG = resolveSiteConfig({
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
   operator: process.env.NEXT_PUBLIC_SITE_OPERATOR,
-  contactLabel: process.env.NEXT_PUBLIC_SITE_CONTACT_LABEL,
-  contactUrl: process.env.NEXT_PUBLIC_SITE_CONTACT_URL,
+  contactLabel: process.env.NEXT_PUBLIC_SITE_CONTACT_LABEL?.trim() || DEFAULT_SITE_CONTACT_LABEL,
+  contactUrl: process.env.NEXT_PUBLIC_SITE_CONTACT_URL?.trim() || DEFAULT_SITE_CONTACT_URL,
   publicRelease: process.env.PUBLIC_RELEASE,
   hostingProviderName: process.env.NEXT_PUBLIC_HOSTING_PROVIDER_NAME?.trim()
     || (isGitHubPages ? 'GitHub Pages' : 'OpenAI Sites'),

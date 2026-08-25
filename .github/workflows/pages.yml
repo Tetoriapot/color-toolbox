@@ -53,8 +53,8 @@ jobs:
         env:
           GITHUB_PAGES_SITE_URL: ${{ steps.pages.outputs.base_url }}
           NEXT_PUBLIC_SITE_OPERATOR: ${{ vars.SITE_OPERATOR }}
-          NEXT_PUBLIC_SITE_CONTACT_LABEL: ${{ vars.SITE_CONTACT_LABEL }}
-          NEXT_PUBLIC_SITE_CONTACT_URL: ${{ vars.SITE_CONTACT_URL }}
+          NEXT_PUBLIC_SITE_CONTACT_LABEL: 'Tetoriapot 公式サイト'
+          NEXT_PUBLIC_SITE_CONTACT_URL: 'https://tetoriapot.sakura.ne.jp/index.html'
         run: pnpm build:github-pages
 
       - name: Upload Pages artifact

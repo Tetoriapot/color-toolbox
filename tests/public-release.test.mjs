@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import nextConfig from '../next.config.ts';
-import { resolveSiteConfig } from '../app/site-config.ts';
+import {
+  DEFAULT_SITE_CONTACT_LABEL,
+  DEFAULT_SITE_CONTACT_URL,
+  resolveSiteConfig,
+} from '../app/site-config.ts';
 
 test('public release requires a non-local HTTPS origin and public contact details', () => {
   const ready = resolveSiteConfig({
@@ -41,6 +45,11 @@ test('an incomplete release stays no-index without blocking local development', 
   assert.equal(local.isPublicRelease, false);
   assert.equal(local.isPublicReady, false);
   assert.equal(local.url.toString(), 'http://localhost:3210/');
+});
+
+test('the default contact points to the Tetoriapot website', () => {
+  assert.equal(DEFAULT_SITE_CONTACT_LABEL, 'Tetoriapot 公式サイト');
+  assert.equal(DEFAULT_SITE_CONTACT_URL, 'https://tetoriapot.sakura.ne.jp/index.html');
 });
 
 test('security headers block framing, dynamic code, workers, MIME sniffing, and downgrade access', async () => {

@@ -30,7 +30,6 @@ const requiredFiles = [
   'app/privacy/page.tsx',
   'app/terms/page.tsx',
   'app/licenses/page.tsx',
-  'app/migration/page.tsx',
   'app/contact/page.tsx',
   'app/error.tsx',
   'app/global-error.tsx',
@@ -52,6 +51,13 @@ for (const path of requiredFiles) {
   } catch {
     failures.push(`Required public release file is missing: ${path}`);
   }
+}
+
+try {
+  await readFile(resolve(root, 'app/migration/page.tsx'));
+  failures.push('The removed migration page must not be present in a public release.');
+} catch {
+  // The migration page was intentionally removed.
 }
 
 if (failures.length) {

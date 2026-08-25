@@ -14,7 +14,7 @@ export default function ContactPage() {
       <section>
         <h2>連絡先</h2>
         {SITE_CONFIG.contactUrl ? (
-          <p><a className="public-info-contact" href={SITE_CONFIG.contactUrl}>{SITE_CONFIG.contactLabel}</a></p>
+          <p><a className="public-info-contact" href={SITE_CONFIG.contactUrl} rel="noreferrer">{SITE_CONFIG.contactLabel}</a></p>
         ) : (
           <aside className="public-info-callout is-warning"><strong>公開用の連絡先は未設定です</strong><p>全体公開ビルドは、この連絡先が設定されるまで失敗するよう保護されています。</p></aside>
         )}

@@ -14,7 +14,6 @@ const requiredFiles = [
   'privacy/index.html',
   'terms/index.html',
   'licenses/index.html',
-  'migration/index.html',
   'contact/index.html',
   'robots.txt',
   'sitemap.xml',
@@ -30,6 +29,14 @@ for (const path of requiredFiles) {
   } catch {
     failures.push(`Missing static output: out/${path}`);
   }
+}
+
+try {
+  if ((await stat(resolve(outputDirectory, 'migration/index.html'))).isFile()) {
+    failures.push('Removed migration output is still present: out/migration/index.html');
+  }
+} catch {
+  // The migration output must not exist.
 }
 
 const entries = await readdir(outputDirectory, { recursive: true, withFileTypes: true });
@@ -113,6 +120,16 @@ try {
   }
   if (privacy.includes('OpenAI Sitesおよび')) {
     failures.push('The GitHub Pages privacy page still identifies OpenAI Sites as its host.');
+  }
+
+  const contact = await readFile(resolve(outputDirectory, 'contact/index.html'), 'utf8');
+  if (!contact.includes('https://tetoriapot.sakura.ne.jp/index.html')) {
+    failures.push('The public contact page does not point to the Tetoriapot website.');
+  }
+
+  const licenses = await readFile(resolve(outputDirectory, 'licenses/index.html'), 'utf8');
+  if (!licenses.includes('ブラウザツールとしての利用') || !licenses.includes('オープンソースライセンスを付与していません')) {
+    failures.push('The browser-use permission and no-source-license notice are incomplete.');
   }
 } catch {
   // Missing files are already reported above.

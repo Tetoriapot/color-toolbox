@@ -6,11 +6,11 @@ Color Toolboxは、通常のOpenAI Sites／localhost用ビルドとは別に、G
 
 1. GitHubでリポジトリを作成し、このプロジェクトの`main`ブランチをpushします。
 2. リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にします。
-3. **Settings → Secrets and variables → Actions → Variables** に次の3項目を登録します。
+3. **Settings → Secrets and variables → Actions → Variables** に次の項目を登録します。
 
    - `SITE_OPERATOR`: 公開ページに表示する運営者名
-   - `SITE_CONTACT_LABEL`: 問い合わせリンクの表示名
-   - `SITE_CONTACT_URL`: `mailto:`またはHTTPSの問い合わせURL
+
+問い合わせ先はビルド設定で`https://tetoriapot.sakura.ne.jp/index.html`へ固定しています。
 
 4. **Actions → Deploy GitHub Pages → Run workflow** を実行します。以後は`main`へのpushでも再公開されます。
 
@@ -30,4 +30,4 @@ GitHub Pagesは任意のHTTPレスポンスヘッダーを設定できません�
 
 ## ソースコードのライセンス
 
-GitHubリポジトリを公開しても、独自ソースコードへ自動的にオープンソースライセンスが付与されるわけではありません。第三者依存の通知は`public/third-party-notices.txt`にあります。独自コードを再利用可能にする場合は、公開前に別途`LICENSE`を選定してください。
+公開したブラウザツールは利用条件の範囲で個人・業務に利用できますが、これは独自ソースコードの再利用許諾ではありません。独自ソースコードにはオープンソースライセンスを付与していません。法令、GitHub利用規約、または権利者の明示的な許可で認められる場合を除き、独自ソースコードの再利用・改変・再配布を許諾するものではありません。第三者依存の通知は`public/third-party-notices.txt`にあります。
